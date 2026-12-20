@@ -233,5 +233,10 @@ Prize status: still unsolved.
   distance for period two. Only 33 of Cycle Q's 43 candidates survive
   one period of prior drive. For period nine, σ avoids 0010 after the
   first period.
-- Remaining case to test with a different argument: gaps 7, 9 and 10
-  used together. No conclusion for alternating centers. No prize claim.
+- [Pulse diamonds](pulse_diamonds.md). Sampling the strip only at ones
+  excludes gap sets {7,9,10}, {7,9,11}, {7,9,16}, three four-gap sets
+  with 7, and {9,10,11,12}. With 7 the only three-gap set left is
+  {7,9,12}. Without 7 the four-gap sets left are {9,10,12,13} and
+  {9,10,12,14}. These survive to width 32 or more.
+- No conclusion for gaps of 8 or less, adjacent ones or alternating
+  centers. No prize claim.

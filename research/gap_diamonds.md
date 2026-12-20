@@ -19,6 +19,8 @@ distinct lengths are impossible. A constant zero tail is treated
 For example, arbitrary cyclic mixtures of 7 and 9 are excluded, including
 `7,7,7,9,7,9`. The theorem makes no claim about `7,9,10`, about a gap of
 8, or about period two (gap 1). It does not settle Problem 1.
+[pulse_diamonds.md](pulse_diamonds.md) later excludes `7,9,10` and
+several larger sets.
 
 ## The five checks
 
