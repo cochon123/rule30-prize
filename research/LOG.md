@@ -225,6 +225,13 @@ Prize status: still unsolved.
 
 ## December 2026 continuation on main
 
+- [Alternating center](alternating_gaps.md). Checked every surviving
+  strongly connected component to classification or disappearance.
+  Widths 30, 36 and 54 give the three lists of return words. One small
+  component still permits an extra return at width 54 and vanishes at
+  width 58. This rules out every alternating-driven realization of the
+  kit's swap blocks. The [verifier](alternating_gaps.rs) shares the
+  [strip graph](strip.rs) with the pulse calculation.
 - [Run bound](run_period.md). A white run allows at most two inverse
   period doublings in a spatially periodic history ending in all black.
   A long delay at site 1 bounds the preceding runs, giving $P\le64^m$

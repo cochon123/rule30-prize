@@ -301,6 +301,15 @@ The prize is still open.
 
 ## December 2026 continuation
 
+If the center eventually alternates, read its right neighbor at the
+white ticks. For the singleton, the gaps between black readings that
+occur infinitely often must form one of $\{3,5\}$, $\{2,3,5\}$ or
+$\{2,4,5\}$. The [three gap languages](research/alternating_gaps.md)
+also give disjoint intervals for the frequency of black readings.
+Across all initial right halves, the number of possible $n$-sample
+words is $O((157/144)^n)$ including transients. The proof uses strips
+through width 58. The finite left half remains the obstruction.
+
 For any row with a leftmost black cell, an eventual column period with
 $m$ cyclic black runs has $P\le64^m$. For the singleton, if $P>64^m$
 and the center follows a nonconstant period word on $[T,B)$, then
