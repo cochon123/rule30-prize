@@ -306,7 +306,10 @@ one or two distinct zero-gap lengths chosen from 7 and the integers ≥9.
 It combines a finite strip calculation with a proof about periodic input
 and paths that split and rejoin. The [neighbor results](research/neighbor_checks.md)
 resolve the conjectured finite reconstruction distance, correct a Cycle Q
-branch claim and constrain the period-nine exception. No prize is solved.
+branch claim and constrain the period-nine exception. The
+[pulse diamonds](research/pulse_diamonds.md) sample the strip only at ones.
+They exclude {7,9,10}, {7,9,11}, {7,9,16}, three four-gap sets with 7, and
+{9,10,11,12}. No prize is solved.
 
 The [official Lean catalog](https://github.com/WolframInstitute/Rule30PrizeKit),
 [Condrey's paper](https://arxiv.org/abs/2609.09431) and

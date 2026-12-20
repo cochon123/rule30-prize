@@ -39,7 +39,9 @@ Read in this order:
 ordering** of one or two distinct zero-gap lengths between isolated ones
 when each length is 7 or at least 9. This includes arbitrary mixtures of
 7 and 9. The argument works at any onset. Some larger alphabets are
-excluded as well.
+excluded as well. [Pulse diamonds](research/pulse_diamonds.md) extend this
+to every three-length set containing 7 except {7,9,12}, and to
+{9,10,11,12}.
 
 [Neighbor checks](research/neighbor_checks.md) prove the exact growth
 law conjectured in the period-two renewal notes, correct a realizability
@@ -49,6 +51,7 @@ The alternating center and the full prize remain open.
 ```sh
 python3 research/gap_diamonds.py
 python3 research/neighbor_checks.py
+rustc --edition 2021 -O research/pulse_diamonds.rs -o pulse_diamonds && ./pulse_diamonds all
 ```
 
 The earlier cycle summaries on main end at **H** (Astra ideas7). Time-digit matrices, noise
