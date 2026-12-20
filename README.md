@@ -35,6 +35,11 @@ Read in this order:
 
 ## December 2026 update
 
+[Word counts](research/word_bounds.md) give a sufficient condition for
+Problem 1 at every period. It would suffice to see at least $2^{2n/9}$
+distinct words on sites $0,-1,\ldots,-n$ at arbitrarily large widths.
+Proving that much diversity from the single seed is still open.
+
 [Alternating centers](research/alternating_gaps.md) force the right
 neighbor, sampled on white ticks, into one of three gap languages or
 a constant gap. For the single seed, every 23 sufficiently late gaps
@@ -65,7 +70,11 @@ python3 research/gap_diamonds.py
 python3 research/neighbor_checks.py
 rustc --edition 2021 -O research/alternating_gaps.rs -o alternating_gaps && ./alternating_gaps
 rustc --edition 2021 -O research/pulse_diamonds.rs -o pulse_diamonds && ./pulse_diamonds all
+rustc --edition 2021 -O research/word_bounds.rs -o word_bounds && ./word_bounds
 ```
+
+The full word-count check uses about 9 GB of memory. Use
+`./word_bounds --pairs` for the smaller two-column calculation.
 
 The earlier cycle summaries on main end at **H** (Astra ideas7). Time-digit matrices, noise
 susceptibility, coarse-graining, and the algebraic bitstream screen all

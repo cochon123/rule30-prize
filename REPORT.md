@@ -301,6 +301,14 @@ The prize is still open.
 
 ## December 2026 continuation
 
+The [eight-cell calculation](research/word_bounds.md) bounds the number
+of observations $c_t\lor x(t,1)$ for any fixed length-$n$ center word
+by $27(2333/2000)^n$. Across all configurations two adjacent columns
+give at most $124(47/21)^n$ different histories of length $n+1$.
+For the single seed the first estimate reduces the sufficient pair
+density in the kit's terminal census to one in nine. That density
+has yet to be proved at unbounded widths.
+
 If the center eventually alternates, read its right neighbor at the
 white ticks. For the singleton, the gaps between black readings that
 occur infinitely often must form one of $\{3,5\}$, $\{2,3,5\}$ or

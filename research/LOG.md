@@ -225,6 +225,13 @@ Prize status: still unsolved.
 
 ## December 2026 continuation on main
 
+- [Word counts](word_bounds.md). A variable-length prefix of the
+  prescribed center lets both possible observations share the same
+  continuation. The [integer check](word_bounds.rs) uses 2,853 such
+  prefixes and 390,692 nonempty states. The resulting growth exponent
+  is less than 2/9 bits per tick. With a free center the two-column
+  exponent is less than 7/6. Neither estimate proves a lower bound
+  for the horizontal words of the singleton.
 - [Alternating center](alternating_gaps.md). Checked every surviving
   strongly connected component to classification or disappearance.
   Widths 30, 36 and 54 give the three lists of return words. One small
