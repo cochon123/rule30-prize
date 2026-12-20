@@ -301,6 +301,14 @@ The prize is still open.
 
 ## December 2026 continuation
 
+For any row with a leftmost black cell, an eventual column period with
+$m$ cyclic black runs has $P\le64^m$. For the singleton, if $P>64^m$
+and the center follows a nonconstant period word on $[T,B)$, then
+$B\le2T+8P$. The [proof and finite checks](research/run_period.md)
+use both ends of a shrinking interval of zeros to control the spatial
+periods of predecessor rows. The estimate allows arbitrarily many
+runs and does not exclude period two.
+
 The [gap theorem](research/gap_diamonds.md) excludes all cyclic orders of
 one or two distinct zero-gap lengths chosen from 7 and the integers ≥9.
 It combines a finite strip calculation with a proof about periodic input

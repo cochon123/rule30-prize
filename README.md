@@ -35,6 +35,11 @@ Read in this order:
 
 ## December 2026 update
 
+[The run bound](research/run_period.md) gives $P\le64^m$ for any
+eventual period with $m$ cyclic runs of ones. It also bounds how
+long a word violating the inequality can repeat after any onset.
+The proof covers every initial row with a leftmost black cell.
+
 [Gap exclusions](research/gap_diamonds.md) rule out **every repeating
 ordering** of one or two distinct zero-gap lengths between isolated ones
 when each length is 7 or at least 9. This includes arbitrary mixtures of
@@ -49,6 +54,7 @@ claim on the Cycle Q branch, and forbid a neighbor pattern for period 9.
 The alternating center and the full prize remain open.
 
 ```sh
+python3 research/run_period.py
 python3 research/gap_diamonds.py
 python3 research/neighbor_checks.py
 rustc --edition 2021 -O research/pulse_diamonds.rs -o pulse_diamonds && ./pulse_diamonds all
