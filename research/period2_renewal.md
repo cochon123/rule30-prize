@@ -1,5 +1,8 @@
 # Period-2 L_0: renewal gaps and the insulation estimate
 
+> December 2026 update. The finite-word distance formula below is now proved for all lengths.
+> See [neighbor checks](neighbor_checks.md).
+
 This note is a checked lemma plus a finite scan of a proposed Lyapunov
 function. It does **not** exclude eventual period 2, and it does not
 claim a prize result.

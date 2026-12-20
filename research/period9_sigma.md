@@ -1,5 +1,8 @@
 # Period 9 / \(q=8\): reconstruction quotient and \(\sigma\)
 
+> December 2026 update. Eight right cells now exclude the word `0010` after one period.
+> See [neighbor checks](neighbor_checks.md).
+
 **Status.** Not excluded. This note does not claim a prize result.
 
 Helper: `research/period9_sigma.py`. Dump: `research/period9_sigma.json`.

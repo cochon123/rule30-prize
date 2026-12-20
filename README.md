@@ -33,7 +33,25 @@ Read in this order:
 2. [research/LOG.md](research/LOG.md) — what was tried and what died
 3. The notes those files cite under `research/`
 
-Last completed cycle is **H** (Astra ideas7). Time-digit matrices, noise
+## December 2026 update
+
+[Gap exclusions](research/gap_diamonds.md) rule out **every repeating
+ordering** of one or two distinct zero-gap lengths between isolated ones
+when each length is 7 or at least 9. This includes arbitrary mixtures of
+7 and 9. The argument works at any onset. Some larger alphabets are
+excluded as well.
+
+[Neighbor checks](research/neighbor_checks.md) prove the exact growth
+law conjectured in the period-two renewal notes, correct a realizability
+claim on the Cycle Q branch, and forbid a neighbor pattern for period 9.
+The alternating center and the full prize remain open.
+
+```sh
+python3 research/gap_diamonds.py
+python3 research/neighbor_checks.py
+```
+
+The earlier cycle summaries on main end at **H** (Astra ideas7). Time-digit matrices, noise
 susceptibility, coarse-graining, and the algebraic bitstream screen all
 hit their kill criteria. The CFG parse-parity attack (ideas7 item 4) was
 not run.

@@ -222,3 +222,16 @@ Prize status: still unsolved.
 
 
 
+
+## December 2026 continuation on main
+
+- [Gap diamonds](gap_diamonds.md). Five infinite families of isolated-one
+  periods excluded at arbitrary onset. Exact 7/9 mixtures need 21 right
+  cells for the universal periodic-output test. Width 20 admits a split
+  and rejoin with different outputs.
+- [Neighbor checks](neighbor_checks.md). Exact finite reconstruction
+  distance for period two. Only 33 of Cycle Q's 43 candidates survive
+  one period of prior drive. For period nine, σ avoids 0010 after the
+  first period.
+- Remaining case to test with a different argument: gaps 7, 9 and 10
+  used together. No conclusion for alternating centers. No prize claim.

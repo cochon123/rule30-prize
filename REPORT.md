@@ -298,3 +298,19 @@ The prize is still open.
 
 
 
+
+## December 2026 continuation
+
+The [gap theorem](research/gap_diamonds.md) excludes all cyclic orders of
+one or two distinct zero-gap lengths chosen from 7 and the integers ≥9.
+It combines a finite strip calculation with a proof about periodic input
+and paths that split and rejoin. The [neighbor results](research/neighbor_checks.md)
+resolve the conjectured finite reconstruction distance, correct a Cycle Q
+branch claim and constrain the period-nine exception. No prize is solved.
+
+The [official Lean catalog](https://github.com/WolframInstitute/Rule30PrizeKit),
+[Condrey's paper](https://arxiv.org/abs/2609.09431) and
+[research archive](https://github.com/dcondrey/rule30), and the
+[rule30-open roadmap](https://github.com/lhallee/rule30-open/blob/main/ROADMAP.md)
+give more recent context than the original cycles. In particular the kit
+now specifies a one-tape model for Problem 3.
