@@ -10,3 +10,9 @@ venv/
 /alternating_gaps
 /alternating_gaps.exe
 /alternating_gaps.pdb
+/word_bounds
+/word_bounds.exe
+/word_bounds.pdb
+/word_bounds_test
+/word_bounds_test.exe
+/word_bounds_test.pdb
