@@ -35,6 +35,12 @@ Read in this order:
 
 ## December 2026 update
 
+[Alternating centers](research/alternating_gaps.md) force the right
+neighbor, sampled on white ticks, into one of three gap languages or
+a constant gap. For the single seed, every 23 sufficiently late gaps
+would include a 5. The number of possible length-$n$ sample words,
+including transients, grows more slowly than $2^{n/8}$.
+
 [The run bound](research/run_period.md) gives $P\le64^m$ for any
 eventual period with $m$ cyclic runs of ones. It also bounds how
 long a word violating the inequality can repeat after any onset.
@@ -57,6 +63,7 @@ The alternating center and the full prize remain open.
 python3 research/run_period.py
 python3 research/gap_diamonds.py
 python3 research/neighbor_checks.py
+rustc --edition 2021 -O research/alternating_gaps.rs -o alternating_gaps && ./alternating_gaps
 rustc --edition 2021 -O research/pulse_diamonds.rs -o pulse_diamonds && ./pulse_diamonds all
 ```
 
