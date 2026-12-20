@@ -225,6 +225,12 @@ Prize status: still unsolved.
 
 ## December 2026 continuation on main
 
+- [Run bound](run_period.md). A white run allows at most two inverse
+  period doublings in a spatially periodic history ending in all black.
+  A long delay at site 1 bounds the preceding runs, giving $P\le64^m$
+  with $m$ cyclic black runs. For words exceeding the bound, the
+  singleton's finite repetitions satisfy $B\le2T+8P$ on $[T,B)$.
+  The [verifier](run_period.py) checks the finite parts of the argument.
 - [Gap diamonds](gap_diamonds.md). Five infinite families of isolated-one
   periods excluded at arbitrary onset. Exact 7/9 mixtures need 21 right
   cells for the universal periodic-output test. Width 20 admits a split
@@ -238,5 +244,6 @@ Prize status: still unsolved.
   with 7, and {9,10,11,12}. With 7 the only three-gap set left is
   {7,9,12}. Without 7 the four-gap sets left are {9,10,12,13} and
   {9,10,12,14}. These survive to width 32 or more.
-- No conclusion for gaps of 8 or less, adjacent ones or alternating
+- The gap and pulse tests leave gaps of 8 or less outside their common
+  range except for 7. The general run bound still permits alternating
   centers. No prize claim.
