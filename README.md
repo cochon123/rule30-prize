@@ -46,10 +46,11 @@ a constant gap. For the single seed, every 23 sufficiently late gaps
 would include a 5. The number of possible length-$n$ sample words,
 including transients, grows more slowly than $2^{n/8}$.
 
-[The run bound](research/run_period.md) gives $P\le64^m$ for any
-eventual period with $m$ cyclic runs of ones. It also bounds how
-long a word violating the inequality can repeat after any onset.
-The proof covers every initial row with a leftmost black cell.
+[The improved run bound](research/gain_triples.md) gives $P\le16^m$
+for any eventual period with $m\ge2$ cyclic runs of ones, and
+$P\le23$ for one run. It also bounds the duration of finite
+repetitions. The proof strengthens the [earlier bound](research/run_period.md)
+for every initial row with a leftmost black cell.
 
 [Gap exclusions](research/gap_diamonds.md) rule out **every repeating
 ordering** of one or two distinct zero-gap lengths between isolated ones
@@ -66,6 +67,8 @@ The alternating center and the full prize remain open.
 
 ```sh
 python3 research/run_period.py
+python3 research/gain_bounds.py
+rustc --edition 2021 -O -C overflow-checks=yes research/gain_triples.rs -o gain_triples && ./gain_triples
 python3 research/gap_diamonds.py
 python3 research/neighbor_checks.py
 rustc --edition 2021 -O research/alternating_gaps.rs -o alternating_gaps && ./alternating_gaps
