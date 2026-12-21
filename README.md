@@ -35,6 +35,12 @@ Read in this order:
 
 ## December 2026 update
 
+[Inverse spatial periods](research/inverse_gaps.md) grow by at most
+a factor of four in 14 backward steps from any nonconstant periodic
+row. This is sharp. If its least period differs from 3, the bound
+holds for 23 steps. The proof also bounds white intervals in
+ancestors. The center-column problem remains open.
+
 [Word counts](research/word_bounds.md) give a sufficient condition for
 Problem 1 at every period. It would suffice to see at least $2^{2n/9}$
 distinct words on sites $0,-1,\ldots,-n$ at arbitrarily large widths.
@@ -69,6 +75,7 @@ The alternating center and the full prize remain open.
 python3 research/run_period.py
 python3 research/gain_bounds.py
 rustc --edition 2021 -O -C overflow-checks=yes research/gain_triples.rs -o gain_triples && ./gain_triples
+rustc --edition 2021 -O -C overflow-checks=yes research/inverse_gaps.rs -o inverse_gaps && ./inverse_gaps
 python3 research/gap_diamonds.py
 python3 research/neighbor_checks.py
 rustc --edition 2021 -O research/alternating_gaps.rs -o alternating_gaps && ./alternating_gaps
