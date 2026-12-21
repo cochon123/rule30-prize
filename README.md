@@ -35,6 +35,14 @@ Read in this order:
 
 ## December 2026 update
 
+[Resets near the moving edge](research/edge_resets.md) occur in
+growing numbers on a set of ages of lower density at least $39/40$.
+This holds within the first $t^\beta$ cells for every fixed
+$0<\beta<1$. For $1\le k\le39$, all $k$-step predecessors agree
+on a growing western region at a set of ages of lower density at
+least $1-k/40$. These are partial results for every initial row with
+a leftmost black cell.
+
 [Inverse spatial periods](research/inverse_gaps.md) grow by at most
 a factor of four in 14 backward steps from any nonconstant periodic
 row. This is sharp. If its least period differs from 3, the bound
@@ -76,6 +84,7 @@ python3 research/run_period.py
 python3 research/gain_bounds.py
 rustc --edition 2021 -O -C overflow-checks=yes research/gain_triples.rs -o gain_triples && ./gain_triples
 rustc --edition 2021 -O -C overflow-checks=yes research/inverse_gaps.rs -o inverse_gaps && ./inverse_gaps
+rustc --edition 2021 -O -C overflow-checks=yes research/edge_resets.rs -o edge_resets && ./edge_resets
 python3 research/gap_diamonds.py
 python3 research/neighbor_checks.py
 rustc --edition 2021 -O research/alternating_gaps.rs -o alternating_gaps && ./alternating_gaps
