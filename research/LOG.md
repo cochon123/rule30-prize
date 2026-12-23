@@ -261,3 +261,13 @@ Prize status: still unsolved.
 - The gap and pulse tests leave gaps of 8 or less outside their common
   range except for 7. The general run bound still permits alternating
   centers. No prize claim.
+- [One black run](one_run_words.md). The [strip module](strip.rs) now
+  takes a mask of black phases, and the [verifier](word_diamonds.rs)
+  runs the diamond test for any word. Of the 253 one-run words with
+  $P\le23$, 182 are excluded and 71 survive, all with $b\le8$. Thirty
+  of the exclusions were known and 91 follow from the nine-input lemma.
+  $1^70^4$ is ambiguous through width 44 and clean at 45. $1^30^{14}$
+  falls at 50. Every survivor has an exact ambiguous diamond; `001`
+  and `0111` are ambiguous at every width 1–18. A two-run probe found
+  survivors with a long second black run, such as $1^30^51^{12}0^5$, so
+  a two-run sweep to $P=256$ would not give a short list.

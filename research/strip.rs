@@ -2,7 +2,8 @@ pub(crate) const NONE: u32 = u32::MAX;
 
 // A strip vertex. bits: low 6 bits phase, then cells 1..w of the right half
 // (cell i at bit i+5). edge[2b+e] uses drive transition b and
-// exterior bit e at cell w+1. Phase 0 drives black, all others white.
+// exterior bit e at cell w+1. A phase drives black when its bit is set in
+// the `black` mask of extend_in/prune_in; extend/prune use phase 0 only.
 #[derive(Clone, Copy)]
 pub(crate) struct Row {
     pub(crate) edge: [u32; 4],
@@ -12,16 +13,22 @@ impl Row {
     pub(crate) fn phase(&self) -> usize {
         (self.bits & 63) as usize
     }
-    fn output(&self) -> u64 {
-        if self.phase() == 0 { 1 } else { self.bits >> 6 & 1 }
+    // Centre OR site 1.
+    pub(crate) fn output_in(&self, black: u64) -> u64 {
+        if black >> self.phase() & 1 == 1 { 1 } else { self.bits >> 6 & 1 }
     }
 }
 
+#[allow(dead_code)]
 pub(crate) fn extend(a: Vec<Row>, w: usize) -> Vec<Row> {
+    extend_in(a, w, 1)
+}
+
+pub(crate) fn extend_in(a: Vec<Row>, w: usize, black: u64) -> Vec<Row> {
     assert!(a.len() < u32::MAX as usize / 2 && w <= 58);
     let mut r = Vec::with_capacity(a.len() * 2);
     for x in a {
-        let l = if w == 1 { u32::from(x.phase() == 0) } else { (x.bits >> (w + 4) & 1) as u32 };
+        let l = if w == 1 { (black >> x.phase() & 1) as u32 } else { (x.bits >> (w + 4) & 1) as u32 };
         for z in 0..2u32 {
             let mut edge = [NONE; 4];
             for b in 0..2 {
@@ -42,7 +49,7 @@ pub(crate) fn extend(a: Vec<Row>, w: usize) -> Vec<Row> {
 // of (centre OR site 1) at some fixed phase. A missing edge points to
 // NONE. On popping a vertex, setting its index to NONE makes edges to
 // completed components irrelevant to every later low-link minimum.
-fn components(rows: &[Row]) -> Vec<Vec<u32>> {
+fn components(rows: &[Row], black: u64) -> Vec<Vec<u32>> {
     let n = rows.len();
     let mut found = Vec::new();
     let mut idx = vec![0u32; n];
@@ -72,11 +79,11 @@ fn components(rows: &[Row]) -> Vec<Vec<u32>> {
                     let j = active.pop().unwrap();
                     idx[j as usize] = NONE;
                     let row = rows[j as usize];
-                    mask[row.output() as usize] |= 1 << row.phase();
+                    mask[row.output_in(black) as usize] |= 1 << row.phase();
                     group.push(j);
                     if j == i { break }
                 }
-                if mask[1] & 1 == 1 && mask[0] & mask[1] != 0 { found.push(std::mem::take(&mut group)); }
+                if mask[1] & black != 0 && mask[0] & mask[1] != 0 { found.push(std::mem::take(&mut group)); }
             }
             if let Some(&(j, _)) = dfs.last() { let k = j as usize; low[k] = low[k].min(low[p]); }
         }
@@ -84,8 +91,13 @@ fn components(rows: &[Row]) -> Vec<Vec<u32>> {
     found
 }
 
+#[allow(dead_code)]
 pub(crate) fn prune(rows: Vec<Row>) -> Vec<Vec<Row>> {
-    let mut groups = components(&rows);
+    prune_in(rows, 1)
+}
+
+pub(crate) fn prune_in(rows: Vec<Row>, black: u64) -> Vec<Vec<Row>> {
+    let mut groups = components(&rows, black);
     let mut m = vec![NONE; rows.len()];
     let mut result = vec![];
     for g in &mut groups {
