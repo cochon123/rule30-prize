@@ -35,6 +35,15 @@ Read in this order:
 
 ## December 2026 update
 
+[One black run](research/one_run_words.md): if the center is eventually
+periodic and its period word has a single cyclic run of ones, the word
+is one of 71 explicit words $1^b0^w$, all with $b\le8$ and $w\le15$.
+The strip test now takes any center word. It excludes 182 of the 253
+words left by the run bound, 61 of them new. The survivors include
+period two and the period-nine isolated zero. Each survivor admits an
+ambiguous diamond in the free right strip, so the rest needs the
+finite left half.
+
 [Resets near the moving edge](research/edge_resets.md) occur in
 growing numbers on a set of ages of lower density at least $39/40$.
 This holds within the first $t^\beta$ cells for every fixed
@@ -90,6 +99,7 @@ python3 research/neighbor_checks.py
 rustc --edition 2021 -O research/alternating_gaps.rs -o alternating_gaps && ./alternating_gaps
 rustc --edition 2021 -O research/pulse_diamonds.rs -o pulse_diamonds && ./pulse_diamonds all
 rustc --edition 2021 -O research/word_bounds.rs -o word_bounds && ./word_bounds
+rustc --edition 2021 -O -C overflow-checks=yes research/word_diamonds.rs -o word_diamonds && ./word_diamonds onerun
 ```
 
 The full word-count check uses about 9 GB of memory. Use

@@ -336,6 +336,16 @@ branch claim and constrain the period-nine exception. The
 They exclude {7,9,10}, {7,9,11}, {7,9,16}, three four-gap sets with 7, and
 {9,10,11,12}. No prize is solved.
 
+The run bound leaves 253 words with one cyclic black run. The
+[one-run classification](research/one_run_words.md) runs the
+split-and-rejoin test with each of them as the drive. It excludes 182 at
+every onset, for any row with a leftmost black cell. The other 71 have
+$b\le8$ black and $w\le15$ white ticks. Every survivor has an exact
+ambiguous diamond in the free right strip, between widths 17 and 58.
+After nine black ticks, sites 1 and 2 read `01` for every right half.
+So a word whose black runs all have length at least nine is excluded,
+whatever its number of runs.
+
 The [official Lean catalog](https://github.com/WolframInstitute/Rule30PrizeKit),
 [Condrey's paper](https://arxiv.org/abs/2609.09431) and
 [research archive](https://github.com/dcondrey/rule30), and the
