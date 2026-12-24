@@ -6,7 +6,7 @@ has one black run if, read cyclically, its ones are consecutive.
 
 **Theorem.** Suppose the center is eventually periodic and its least
 period word has one black run. Then, up to rotation, the word is
-$1^b0^w$ with $(b,w)$ among the following 71 pairs.
+$1^b0^w$ with $(b,w)$ among the following 70 pairs.
 
 | $b$ | $w$ |
 |---:|---|
@@ -16,7 +16,7 @@ $1^b0^w$ with $(b,w)$ among the following 71 pairs.
 | 4 | 1–6 |
 | 5 | 1–7 |
 | 6 | 1, 3–13 |
-| 7 | 2, 3, 5, 6, 7, 9, 10 |
+| 7 | 2, 3, 5, 6, 7, 10 |
 | 8 | 1, 3, 5–15 |
 
 In particular $b\le8$, $w\le15$ and $P=b+w\le23$. The list still contains
@@ -24,7 +24,7 @@ the alternating center $(1,1)$ and the period-nine isolated zero $(8,1)$.
 **Problem 1 remains open.**
 
 The [run bound](gain_triples.md) already gives $P\le23$ for one run,
-leaving 253 words. The new step excludes 182 of them, at every onset,
+leaving 253 words. The new step excludes 183 of them, at every onset,
 with one finite strip test per word. The [constant tails](constant_tails.md)
 are excluded separately.
 
@@ -76,7 +76,7 @@ The width at which each word falls. A dot is a survivor.
 | 4 | `. . . . . . 6 6 6 6 6 6 6 6 6 6 6 6 6` |
 | 5 | `. . . . . . . 8 8 8 8 8 8 8 8 8 8 8` |
 | 6 | `. 33 . . . . . . . . . . . 8 8 8 8` |
-| 7 | `5 . . 45 . . . 37 . . 33 14 11 14 11 11` |
+| 7 | `5 . . 45 . . . 37 59 . 33 14 11 14 11 11` |
 | 8 | `. 8 . 20 . . . . . . . . . . .` |
 | $\ge9$ | width 5 for every $w$ |
 
@@ -94,36 +94,49 @@ Three rows reproduce earlier theorems from independent code.
   the case of isolated zeros. The verifier rechecks the lemma for
   $b=9,\ldots,16$ over all right halves.
 
-Thus 30 of the 182 exclusions were stated before, and 91 more ($b\ge9$,
-$w\ge2$) follow at once from the lemma. The other 61 are new. Five of
+Thus 30 of the 183 exclusions were stated before, and 91 more ($b\ge9$,
+$w\ge2$) follow at once from the lemma. The other 62 are new. Six of
 them need wide strips. For $1^60^2$, $1^70^8$ and $1^70^{11}$ the
-widths are 33, 37 and 33. For $1^70^4$ an ambiguous diamond persists
-through width 44 and the component is clean at 45. For $1^30^{14}$ the
-corresponding widths are 42 and 50.
+widths are 33, 37 and 33. For three words an ambiguous diamond
+persists to a large width and the component is clean one or more cells
+later: through 44 and clean at 45 for $1^70^4$, through 42 and clean
+at 50 for $1^30^{14}$, and through 58 and clean at 59 for $1^70^9$,
+whose component then has 25,545 vertices. Strips beyond 58 cells pack
+into 128-bit rows.
 
 ## What survives
 
-For every survivor the free strip has an exact ambiguous diamond, at
-some width from 17 to 30 for 70 of them. The diamond projects to every
-narrower width, so this test cannot exclude the word there. Those 70
-components then grow about 1.5 times per added cell and pass three
-million vertices by width 26–36. The exception is $1^70^9$, whose
-single component of 44,345 vertices is still exactly ambiguous at width
-58, the limit of the packed representation.
+For every survivor the free strip has an exact ambiguous diamond at
+some width from 17 to 30. The diamond projects to every narrower width,
+so this test cannot exclude the word there. The components then grow
+about 1.5 times per added cell and pass three million vertices by width
+26–36, so the test cannot be carried much further.
 
 As $1^70^4$ shows, an ambiguous diamond at one width does not prove the
 word possible. Nor is it a counterexample, since a path in the
-free-exterior model need not come from one infinite row. Direct
-simulation suggests genuine right halves do carry information for some
-survivors. Drive the center by the word and start sites $1,\ldots,6004$
-from a pseudorandom row and run 6,000 ticks. Call a trial settled if
-the output on the last 3,000 ticks has a period $kP<750$ with
-$k\le64$. Of 100 trials, 2 settled for $(1,1)$ and 59 for $(8,15)$.
-Each of the seven excluded words tried, including the five wide ones,
-settled with period $P$ in all 100. This is evidence, not part of the
-proof.
+free-exterior model need not come from one infinite row. Simulation of
+genuine right halves splits the survivors. Drive the center by the
+word, start sites $1,\ldots,4004$ from a pseudorandom row and run 4,000
+ticks. Call a trial settled if the output on the last 2,000 ticks has a
+period $kP<500$ with $k\le64$. Out of 40 trials per word:
 
-So the remaining one-run words need the finite **left** half. That half
+| Settled | Words $(b,w)$ |
+|---|---|
+| all 40, with period $P$ | (1,3), (2,2), (3,1), (3,12), (3,13), (5,3), (7,3), (7,6), (7,7), (7,10), (8,3) |
+| some | (1,1) 2, (1,2) 7, (3,9) 9, (3,10) 3, (3,11) 34, (4,1) 29, (5,4) 1, (6,7) 13, (6,13) 21, (8,12) 1, (8,14) 32, (8,15) 29 |
+| none | the other 47 |
+
+The first row includes the three words of period four, where every
+right half tested by rule30-open enters the kit's lock. For those
+eleven words a right-side argument through traps may still exist, even
+though the free strip has ambiguous diamonds. For the 47 that never
+settled, genuine right halves seem to carry information for thousands
+of ticks. Every excluded word tried, including the six wide ones,
+settled with period $P$ in 100 trials of 6,000 ticks. This is evidence,
+not part of the proof.
+
+Apart perhaps from those eleven, the remaining one-run words need the
+finite **left** half. That half
 is a deterministic system driven by $c$ alone, since the update at site
 $-1$ reads only sites $-2,-1,0$. On a white run of length $w$ the output
 is $0^k1^{w-k}$, with $k$ the delay to the nearest black cell on the
@@ -133,26 +146,15 @@ parameter. For $b=8$ the delay takes only two values, as in the
 1 and 2 read `01` or `10`. A left strip with a free western cell adds no
 constraint, since left permutivity lets that cell steer column $-1$.
 
-## All primitive words through period 16
+## Other blocks
 
-The same test was run on one representative of every primitive necklace
-of length 2 to 16, 8,798 words, to width 44 with smaller limits.
-[word_exclusions_16.txt](word_exclusions_16.txt) lists the 245 that fall,
-with their widths. Each listed word is excluded at every onset. The
-others are not claimed possible, only not excluded under those limits.
-
-| Period | 2–7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Excluded | 0 | 4 | 0 | 4 | 8 | 11 | 26 | 38 | 67 | 87 |
-
-By cyclic black runs the counts are 59, 114, 69 and 3 for one to four
-runs. Period 8 adds `00111111` to the three exclusions in
-[small_periods.md](small_periods.md). All but four of the 114 two-run
-exclusions contain a white run of at least seven or a black run of at
-least eight. Words made of several short runs almost always survive.
-So this method alone does not reduce the two-run case, where the run
-bound allows $P\le256$. A long second black run does not help either:
-$1^30^51^{12}0^5$ survives with an exact ambiguous diamond at width 13.
+[block_exclusions.md](block_exclusions.md) runs the same test on every
+primitive block of period at most 21 and on rule30-open's open sparse
+blocks, and compares the results with the published catalogs. Words made
+of several short runs almost always survive, so the method alone does
+not reduce the two-run case, where the run bound allows $P\le256$. A
+long second black run does not help: $1^30^51^{12}0^5$ survives with an
+exact ambiguous diamond at width 13.
 
 ## Reproduction
 
@@ -161,25 +163,27 @@ standard library only.
 
 ```sh
 rustc --edition 2021 -O -D warnings -C overflow-checks=yes research/word_diamonds.rs -o word_diamonds
-./word_diamonds onerun           # about 35 s
-./word_diamonds onerun barrier   # also every survivor, about 30 min
-./word_diamonds check research/word_exclusions_16.txt   # about 25 s
+./word_diamonds onerun           # about a minute
+./word_diamonds onerun barrier   # also every survivor, about an hour
 ./word_diamonds 0011 30          # any binary word, optional width
 ```
 
 `onerun` first runs these self-tests:
 
 * every strip transition through width 10 matches a cellwise Rule 30
-  step for four words, and every genuine transition is present;
-* the known exclusions `01111111` and `10000000`;
+  step for four words, and every genuine transition is present, with
+  both the 64-bit and the 128-bit rows;
+* the known exclusions `01111111` and `10000000`, and agreement of the
+  two packings on `11111100`;
 * the nine-input lemma for $b=9,\ldots,16$, and the possible pairs
   after seven and eight black ticks.
 
-Then it proves the 182 exclusions to width 58, checks the survivor count,
+Then it proves the 183 exclusions to width 64, checks the survivor count,
 and prints the width table. The program shares [strip.rs](strip.rs) with
 [pulse_diamonds.rs](pulse_diamonds.rs) and [alternating_gaps.rs](alternating_gaps.rs).
-That module now takes the set of black phases as a mask; the old entry
-points pass phase 0 as before.
+That module takes the set of black phases as a mask and is generic over
+the packed row, 64 or 128 bits; the old entry points pass phase 0 and
+64-bit rows as before.
 
 This is a computer-assisted proof without Lean verification. The
 argument applies to every row with a leftmost black cell.

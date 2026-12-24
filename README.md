@@ -37,12 +37,21 @@ Read in this order:
 
 [One black run](research/one_run_words.md): if the center is eventually
 periodic and its period word has a single cyclic run of ones, the word
-is one of 71 explicit words $1^b0^w$, all with $b\le8$ and $w\le15$.
-The strip test now takes any center word. It excludes 182 of the 253
-words left by the run bound, 61 of them new. The survivors include
+is one of 70 explicit words $1^b0^w$, all with $b\le8$ and $w\le15$.
+The strip test now takes any center word. It excludes 183 of the 253
+words left by the run bound, 62 of them new. The survivors include
 period two and the period-nine isolated zero. Each survivor admits an
 ambiguous diamond in the free right strip, so the rest needs the
 finite left half.
+
+[Block exclusions](research/block_exclusions.md): the same test on strips of
+up to 122 cells excludes 263 primitive blocks of period at most 16 and
+1,725 of period 17 to 21, at every onset. These lists contain every block
+that [rule30-open](https://github.com/lhallee/rule30-open), which also tracks
+the [Prize Kit](https://github.com/WolframInstitute/Rule30PrizeKit), excludes
+in those ranges. 49 of period at most 16 and 495 of period 17 to 21 are
+excluded in neither repository. Neither excludes 7 of rule30-open's 121 open
+sparse blocks $1\,0^a\,1\,0^b$ and $0\,1^a\,0\,1^b$ either; this test does.
 
 [Resets near the moving edge](research/edge_resets.md) occur in
 growing numbers on a set of ages of lower density at least $39/40$.
@@ -100,6 +109,7 @@ rustc --edition 2021 -O research/alternating_gaps.rs -o alternating_gaps && ./al
 rustc --edition 2021 -O research/pulse_diamonds.rs -o pulse_diamonds && ./pulse_diamonds all
 rustc --edition 2021 -O research/word_bounds.rs -o word_bounds && ./word_bounds
 rustc --edition 2021 -O -C overflow-checks=yes research/word_diamonds.rs -o word_diamonds && ./word_diamonds onerun
+./word_diamonds check research/word_exclusions_16.txt    # also _21.txt and _sparse.txt
 ```
 
 The full word-count check uses about 9 GB of memory. Use
