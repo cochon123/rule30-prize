@@ -120,6 +120,30 @@ component only if the column left of the center takes one value at each
 phase there. The diamond test closes it whenever every path has
 eventually periodic output, of any period.
 
+## Period 22
+
+All 190,557 primitive necklaces of length 22 were swept the same way.
+Of the 25 open blocks that got past width 35, 14 fell on wider strips,
+up to 95 cells. [word_exclusions_22.txt](word_exclusions_22.txt) lists
+the **946** exclusions.
+
+rule30-open has no game run at period 22. Its main tool there is the
+[limit-window test](https://github.com/lhallee/rule30-open/blob/d41a1cb/findings/columns/limit-windows.md),
+by computation only. The test takes the free 14-cell window at each phase
+to its limit set and asks cell 1 to be constant at every white phase.
+[limit_windows.rs](limit_windows.rs) reimplements it for this comparison.
+It reproduces that note's counts exactly at every period from 8 to 16 and
+gives its 511 good blocks at period 22. A block good there is excluded
+here at width at most 14, since every recurrent strip component lies in
+the limit set. All 511 are in our list, as are the explicit Lean and kit
+blocks of period 22. Together these known blocks number 512. **The other
+434 are new.** They need 6 to 95 cells, with median 18.
+
+The kit's main branch also excludes four run categories of
+`Rule30GrammarRuns`, all white runs at least 17, and all black runs at
+least 9. Rule30-open's `kit_excludes` writes these out as conditions.
+None of the new blocks of any period satisfies them.
+
 ## Method
 
 The verifier grows the strip one cell at a time and applies the diamond
@@ -140,6 +164,7 @@ A block that survives a sweep may still fall with more room, as
 rustc --edition 2021 -O -D warnings -C overflow-checks=yes research/word_diamonds.rs -o word_diamonds
 ./word_diamonds check research/word_exclusions_16.txt      # 263 blocks
 ./word_diamonds check research/word_exclusions_21.txt      # 1,725 blocks
+./word_diamonds check research/word_exclusions_22.txt      # 946 blocks
 ./word_diamonds check research/word_exclusions_sparse.txt  # 11 blocks
 ./word_diamonds batch FILE 58     # test a list of words, one per line
 ```

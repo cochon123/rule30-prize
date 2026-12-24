@@ -285,3 +285,9 @@ Prize status: still unsolved.
   at 81 cells with 82 million vertices. A long black run forces a
   checkerboard beside the center, about two cells per eight ticks, but
   that gives a weaker tail family than rule30-open's `WideWall`.
+- Period 22 sweep: 946 of 190,557 blocks excluded. rule30-open's
+  limit-window test, reimplemented in [limit_windows.rs](limit_windows.rs)
+  and matching its counts at periods 8 to 16, gives 511 good blocks
+  there, all in our list. With the kit's blocks, 512 are known and 434
+  are new. No new block of any period meets the kit main branch's run
+  categories.

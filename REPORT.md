@@ -347,12 +347,12 @@ So a word whose black runs all have length at least nine is excluded,
 whatever its number of runs.
 
 With rows of up to 122 cells, the same test excludes 263 primitive
-blocks of period at most 16 and 1,725 of period 17 to 21
-([block exclusions](research/block_exclusions.md)). The lists contain
-every block that rule30-open excludes in those ranges, in Lean, by the
-pinned kit's families or by computation. 49 and 495 respectively are
-excluded neither there nor in the kit's current main branch, by a text
-search of both. The test also excludes 7 of the 121 sparse blocks that
+blocks of period at most 16, 1,725 of period 17 to 21 and 946 of
+period 22 ([block exclusions](research/block_exclusions.md)). The lists
+contain every block that rule30-open excludes in those ranges, in Lean,
+by the kit's families or by computation, including its limit-window
+test at period 22. 49, 495 and 434 respectively are excluded neither
+there nor in the kit's current main branch, by a text search of both. The test also excludes 7 of the 121 sparse blocks that
 rule30-open lists as open. The diamond test accepts components whose output varies within a
 phase but always ends periodic, so it closes some blocks at only 8
 cells that the finite game misses at 16.
