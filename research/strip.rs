@@ -1,21 +1,45 @@
 pub(crate) const NONE: u32 = u32::MAX;
 
-// A strip vertex. bits: low 6 bits phase, then cells 1..w of the right half
-// (cell i at bit i+5). edge[2b+e] uses drive transition b and
-// exterior bit e at cell w+1. A phase drives black when its bit is set in
-// the `black` mask of extend_in/prune_in; extend/prune use phase 0 only.
-#[derive(Clone, Copy)]
-pub(crate) struct Row {
-    pub(crate) edge: [u32; 4],
-    pub(crate) bits: u64,
+// Packed strip row: low 6 bits phase, then cells 1..w of the right half
+// (cell i at bit i+5). u64 holds 58 cells, u128 holds 122.
+pub(crate) trait Bits: Copy {
+    const CELLS: usize;
+    #[allow(dead_code)] // only word_diamonds builds rows from scratch
+    fn from_phase(p: usize) -> Self;
+    fn bit(self, i: usize) -> u32;
+    fn set(self, i: usize, v: u32) -> Self;
+    fn low6(self) -> usize;
 }
-impl Row {
+impl Bits for u64 {
+    const CELLS: usize = 58;
+    fn from_phase(p: usize) -> Self { p as u64 }
+    fn bit(self, i: usize) -> u32 { (self >> i & 1) as u32 }
+    fn set(self, i: usize, v: u32) -> Self { self | (u64::from(v) << i) }
+    fn low6(self) -> usize { (self & 63) as usize }
+}
+impl Bits for u128 {
+    const CELLS: usize = 122;
+    fn from_phase(p: usize) -> Self { p as u128 }
+    fn bit(self, i: usize) -> u32 { (self >> i & 1) as u32 }
+    fn set(self, i: usize, v: u32) -> Self { self | (u128::from(v) << i) }
+    fn low6(self) -> usize { (self & 63) as usize }
+}
+
+// A strip vertex. edge[2b+e] uses drive transition b and exterior bit e at
+// cell w+1. A phase drives black when its bit is set in the `black` mask of
+// extend_in/prune_in; extend/prune use phase 0 only.
+#[derive(Clone, Copy)]
+pub(crate) struct Row<B: Bits = u64> {
+    pub(crate) edge: [u32; 4],
+    pub(crate) bits: B,
+}
+impl<B: Bits> Row<B> {
     pub(crate) fn phase(&self) -> usize {
-        (self.bits & 63) as usize
+        self.bits.low6()
     }
     // Centre OR site 1.
     pub(crate) fn output_in(&self, black: u64) -> u64 {
-        if black >> self.phase() & 1 == 1 { 1 } else { self.bits >> 6 & 1 }
+        if black >> self.phase() & 1 == 1 { 1 } else { u64::from(self.bits.bit(6)) }
     }
 }
 
@@ -24,11 +48,11 @@ pub(crate) fn extend(a: Vec<Row>, w: usize) -> Vec<Row> {
     extend_in(a, w, 1)
 }
 
-pub(crate) fn extend_in(a: Vec<Row>, w: usize, black: u64) -> Vec<Row> {
-    assert!(a.len() < u32::MAX as usize / 2 && w <= 58);
+pub(crate) fn extend_in<B: Bits>(a: Vec<Row<B>>, w: usize, black: u64) -> Vec<Row<B>> {
+    assert!(a.len() < u32::MAX as usize / 2 && w <= B::CELLS);
     let mut r = Vec::with_capacity(a.len() * 2);
     for x in a {
-        let l = if w == 1 { (black >> x.phase() & 1) as u32 } else { (x.bits >> (w + 4) & 1) as u32 };
+        let l = if w == 1 { (black >> x.phase() & 1) as u32 } else { x.bits.bit(w + 4) };
         for z in 0..2u32 {
             let mut edge = [NONE; 4];
             for b in 0..2 {
@@ -39,7 +63,7 @@ pub(crate) fn extend_in(a: Vec<Row>, w: usize, black: u64) -> Vec<Row> {
                     }
                 }
             }
-            r.push(Row { edge, bits: x.bits | ((z as u64) << (w + 5)) });
+            r.push(Row { edge, bits: x.bits.set(w + 5, z) });
         }
     }
     r
@@ -49,7 +73,7 @@ pub(crate) fn extend_in(a: Vec<Row>, w: usize, black: u64) -> Vec<Row> {
 // of (centre OR site 1) at some fixed phase. A missing edge points to
 // NONE. On popping a vertex, setting its index to NONE makes edges to
 // completed components irrelevant to every later low-link minimum.
-fn components(rows: &[Row], black: u64) -> Vec<Vec<u32>> {
+fn components<B: Bits>(rows: &[Row<B>], black: u64) -> Vec<Vec<u32>> {
     let n = rows.len();
     let mut found = Vec::new();
     let mut idx = vec![0u32; n];
@@ -96,7 +120,7 @@ pub(crate) fn prune(rows: Vec<Row>) -> Vec<Vec<Row>> {
     prune_in(rows, 1)
 }
 
-pub(crate) fn prune_in(rows: Vec<Row>, black: u64) -> Vec<Vec<Row>> {
+pub(crate) fn prune_in<B: Bits>(rows: Vec<Row<B>>, black: u64) -> Vec<Vec<Row<B>>> {
     let mut groups = components(&rows, black);
     let mut m = vec![NONE; rows.len()];
     let mut result = vec![];

@@ -338,13 +338,24 @@ They exclude {7,9,10}, {7,9,11}, {7,9,16}, three four-gap sets with 7, and
 
 The run bound leaves 253 words with one cyclic black run. The
 [one-run classification](research/one_run_words.md) runs the
-split-and-rejoin test with each of them as the drive. It excludes 182 at
-every onset, for any row with a leftmost black cell. The other 71 have
+split-and-rejoin test with each of them as the drive. It excludes 183 at
+every onset, for any row with a leftmost black cell. The other 70 have
 $b\le8$ black and $w\le15$ white ticks. Every survivor has an exact
-ambiguous diamond in the free right strip, between widths 17 and 58.
+ambiguous diamond in the free right strip, between widths 17 and 30.
 After nine black ticks, sites 1 and 2 read `01` for every right half.
 So a word whose black runs all have length at least nine is excluded,
 whatever its number of runs.
+
+With rows of up to 122 cells, the same test excludes 263 primitive
+blocks of period at most 16 and 1,725 of period 17 to 21
+([block exclusions](research/block_exclusions.md)). The lists contain
+every block that rule30-open excludes in those ranges, in Lean, by the
+pinned kit's families or by computation. 49 and 495 respectively are
+excluded neither there nor in the kit's current main branch, by a text
+search of both. The test also excludes 7 of the 121 sparse blocks that
+rule30-open lists as open. The diamond test accepts components whose output varies within a
+phase but always ends periodic, so it closes some blocks at only 8
+cells that the finite game misses at 16.
 
 The [official Lean catalog](https://github.com/WolframInstitute/Rule30PrizeKit),
 [Condrey's paper](https://arxiv.org/abs/2609.09431) and

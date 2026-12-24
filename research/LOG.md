@@ -271,3 +271,17 @@ Prize status: still unsolved.
   and `0111` are ambiguous at every width 1–18. A two-run probe found
   survivors with a long second black run, such as $1^30^51^{12}0^5$, so
   a two-run sweep to $P=256$ would not give a short list.
+- [Wide strips](block_exclusions.md). The strip module is generic over
+  its packed word, so rows reach 122 cells. $1^70^9$ falls at 59,
+  leaving 70 one-run survivors. Compared with rule30-open `d41a1cb` and
+  the kit `a7c9e3c`, the period ≤ 16 list contains all 210 blocks they
+  exclude, and 49 more that neither excludes. Of rule30-open's 125
+  open sparse blocks, 11 fall, 7 of them not even computed there before.
+  A sweep of all 202,071 blocks of period 17 to 21 excludes 1,725,
+  containing all 1,228 that rule30-open excludes in Lean, with 495 new.
+  Three need 103, 113 and 121 cells. Simulated right halves never
+  settle for 47 of the 70 one-run survivors and always settle for 11,
+  among them the three words of period four. $0\,1^4\,0\,1^{10}$ is open
+  at 81 cells with 82 million vertices. A long black run forces a
+  checkerboard beside the center, about two cells per eight ticks, but
+  that gives a weaker tail family than rule30-open's `WideWall`.

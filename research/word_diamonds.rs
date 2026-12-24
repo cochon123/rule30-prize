@@ -19,7 +19,7 @@ use std::collections::{HashMap, VecDeque};
 use std::time::Instant;
 
 mod strip;
-use strip::{extend_in, prune_in, Row, NONE};
+use strip::{extend_in, prune_in, Bits, Row, NONE};
 
 type E = Vec<Vec<u32>>;
 
@@ -27,17 +27,17 @@ fn black_mask(word: &[u8]) -> u64 {
     word.iter().enumerate().fold(0, |m, (i, &b)| m | (u64::from(b) << i))
 }
 
-fn initial(word: &[u8]) -> Vec<Row> {
+fn initial<B: Bits>(word: &[u8]) -> Vec<Row<B>> {
     let n = word.len();
     (0..n).map(|p| {
         let a = ((p + 1) % n) as u32;
-        Row { edge: [a, a, NONE, NONE], bits: p as u64 }
+        Row { edge: [a, a, NONE, NONE], bits: B::from_phase(p) }
     }).collect()
 }
 
 // Colour = (phase, centre OR site 1). Paths from a common vertex keep equal
 // phases, so comparing colours of such pairs compares outputs.
-fn graph(rows: &[Row], black: u64) -> (Vec<u32>, E) {
+fn graph<B: Bits>(rows: &[Row<B>], black: u64) -> (Vec<u32>, E) {
     let c = rows.iter().map(|r| (r.phase() as u32) * 2 + r.output_in(black) as u32).collect();
     let o = rows.iter().map(|r| {
         let mut d: Vec<u32> = r.edge.iter().copied().filter(|&t| t != NONE).collect();
@@ -181,13 +181,19 @@ fn env_limits() -> Limits {
     Limits { exact: get("EXACT", 20_000), cap: get("CAP", 4_000_000) }
 }
 
-// The limits behind the classification in one_run_words.md.
-const PROOF: Limits = Limits { exact: 80_000, cap: 3_000_000 };
+// The limits behind the classification in one_run_words.md and the lists of
+// block_exclusions.md. Some wide exclusions pass through 3-8 million vertices.
+const PROOF: Limits = Limits { exact: 80_000, cap: 8_000_000 };
 
+// Strips up to 58 cells pack into u64, wider ones (to 122) into u128.
 fn run(word: &[u8], max: usize, quiet: bool, lim: Limits) -> Outcome {
+    if max <= <u64 as Bits>::CELLS { run_in::<u64>(word, max, quiet, lim) } else { run_in::<u128>(word, max, quiet, lim) }
+}
+
+fn run_in<B: Bits>(word: &[u8], max: usize, quiet: bool, lim: Limits) -> Outcome {
     let t = Instant::now();
     let black = black_mask(word);
-    let mut vs = vec![initial(word)];
+    let mut vs = vec![initial::<B>(word)];
     let mut out = Outcome { excluded: None, ambiguous: None, reached: 0, sizes: vec![] };
     for w in 1..=max {
         let mut gs = vec![];
@@ -254,10 +260,12 @@ const SURVIVORS: [(usize, &[usize]); 8] = [
     (4, &[1, 2, 3, 4, 5, 6]),
     (5, &[1, 2, 3, 4, 5, 6, 7]),
     (6, &[1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]),
-    (7, &[2, 3, 5, 6, 7, 9, 10]),
+    (7, &[2, 3, 5, 6, 7, 10]),
     (8, &[1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]),
 ];
-const SURVIVOR_COUNT: usize = 71;
+const SURVIVOR_COUNT: usize = 70;
+// One-run words are grown to this width (1^7 0^9 needs 59, so u128 rows).
+const ONE_RUN_WIDTH: usize = 64;
 
 fn survivor(b: usize, w: usize) -> bool {
     SURVIVORS.iter().any(|&(c, ws)| c == b && ws.contains(&w))
@@ -272,8 +280,8 @@ fn one_run(barrier: bool) {
         for b in 1..p {
             let w = p - b;
             if survivor(b, w) { continue }
-            let o = run(&one_run_word(b, w), 58, true, PROOF);
-            let x = o.excluded.unwrap_or_else(|| panic!("1^{b} 0^{w} was not excluded by width 58"));
+            let o = run(&one_run_word(b, w), ONE_RUN_WIDTH, true, PROOF);
+            let x = o.excluded.unwrap_or_else(|| panic!("1^{b} 0^{w} was not excluded by width {ONE_RUN_WIDTH}"));
             widths.push((b, w, x));
         }
     }
@@ -290,22 +298,22 @@ fn one_run(barrier: bool) {
     // exact ambiguous diamond (so the free strip cannot exclude it there).
     for &(b, ws) in &SURVIVORS {
         for &w in ws {
-            let o = run(&one_run_word(b, w), 58, true, PROOF);
+            let o = run(&one_run_word(b, w), 122, true, PROOF);
             assert!(o.excluded.is_none(), "1^{b} 0^{w} is excluded after all");
             println!("survivor 1^{b} 0^{w}: ambiguous diamond through width {:?}; grown to {} with sizes {:?}", o.ambiguous, o.reached, o.sizes);
         }
     }
 }
 
-fn cells(bits: u64, w: usize) -> Vec<u8> {
-    (1..=w).map(|i| (bits >> (i + 5) & 1) as u8).collect()
+fn cells<B: Bits>(bits: B, w: usize) -> Vec<u8> {
+    (1..=w).map(|i| bits.bit(i + 5) as u8).collect()
 }
 
 // Self-test: the unpruned strip graph has exactly the genuine transitions.
-fn check_rule(word: &[u8]) {
+fn check_rule<B: Bits>(word: &[u8]) {
     let black = black_mask(word);
     let n = word.len();
-    let mut g = initial(word);
+    let mut g = initial::<B>(word);
     for w in 1..=10 {
         g = extend_in(g, w, black);
         assert_eq!(g.len(), n << w);
@@ -335,8 +343,8 @@ fn parse(s: &str) -> Vec<u8> {
 }
 
 fn selftest() {
-    for s in ["01", "001", "0110100", "0111111110"] { check_rule(&parse(s)); }
-    println!("self-test: strip transitions agree with Rule 30 cellwise (widths 1-10)");
+    for s in ["01", "001", "0110100", "0111111110"] { check_rule::<u64>(&parse(s)); check_rule::<u128>(&parse(s)); }
+    println!("self-test: strip transitions agree with Rule 30 cellwise (widths 1-10, both packings)");
     // Known exclusions: isolated zero q=7 (isolated_zero_uniform.md) and a
     // single isolated-one gap of 7 (gap_diamonds.md). q=8 is the known exception.
     for s in ["01111111", "10000000"] {
@@ -344,6 +352,10 @@ fn selftest() {
         assert!(o.excluded.is_some(), "{s}");
         println!("control: {s} excluded at width {}", o.excluded.unwrap());
     }
+    // The wide packing must reproduce a narrow result exactly.
+    let (n, x) = (run_in::<u64>(&parse("11111100"), 58, true, PROOF), run_in::<u128>(&parse("11111100"), 58, true, PROOF));
+    assert_eq!((n.excluded, n.ambiguous), (x.excluded, x.ambiguous));
+    println!("control: both packings exclude 11111100 at width {}", x.excluded.unwrap());
 }
 
 // Verify every exclusion listed in a file of "word width" lines ('#' starts
@@ -363,11 +375,29 @@ fn check(path: &str) {
     println!("excluded: all {n} words listed in {path} ({:.1}s)", t.elapsed().as_secs_f32());
 }
 
+// Test every word of a file (one per line) up to a width, printing one line
+// per word: "word excluded W" or "word open R" (R = last width grown).
+fn batch(path: &str, max: usize) {
+    use std::io::Write;
+    let text = std::fs::read_to_string(path).expect("cannot read the word list");
+    let lim = env_limits();
+    let mut out = std::io::stdout().lock();
+    for s in text.lines().map(str::trim).filter(|l| !l.is_empty()) {
+        let o = run(&parse(s), max, true, lim);
+        match o.excluded {
+            Some(w) => writeln!(out, "{s} excluded {w}"),
+            None => writeln!(out, "{s} open {}", o.reached),
+        }.unwrap();
+        out.flush().unwrap();
+    }
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     if a.len() < 2 || a[1] == "selftest" { return selftest() }
     if a[1] == "onerun" { return one_run(a.iter().any(|x| x == "barrier")) }
     if a[1] == "check" { return check(&a[2]) }
+    if a[1] == "batch" { return batch(&a[2], a.get(3).and_then(|x| x.parse().ok()).unwrap_or(58)) }
     let max = a.get(2).and_then(|x| x.parse().ok()).unwrap_or(30);
     let word = parse(&a[1]);
     let quiet = a.iter().any(|x| x == "quiet");
