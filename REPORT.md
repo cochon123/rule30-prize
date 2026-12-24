@@ -352,10 +352,11 @@ period 22 ([block exclusions](research/block_exclusions.md)). The lists
 contain every block that rule30-open excludes in those ranges, in Lean,
 by the kit's families or by computation, including its limit-window
 test at period 22. 49, 495 and 434 respectively are excluded neither
-there nor in the kit's current main branch, by a text search of both. The test also excludes 7 of the 121 sparse blocks that
-rule30-open lists as open. The diamond test accepts components whose output varies within a
-phase but always ends periodic, so it closes some blocks at only 8
-cells that the finite game misses at 16.
+there nor in the kit's current main branch, by a text search of both.
+The test also excludes 7 of the 121 sparse blocks that rule30-open lists
+as open. The diamond test accepts components whose output varies within
+a phase but always ends periodic, so it closes some blocks at only 6 to
+8 cells that the finite game misses at 16.
 
 The [official Lean catalog](https://github.com/WolframInstitute/Rule30PrizeKit),
 [Condrey's paper](https://arxiv.org/abs/2609.09431) and
